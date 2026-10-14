@@ -51,6 +51,25 @@ function lbretransportation_subtheme_preprocess_paragraph__stanford_wysiwyg(arra
   $paragraph = $variables['paragraph'];
   $variables['attributes']['class'][] = $paragraph->getBehaviorSetting('react_paragraphs:wysiwyg_style', 'style', 'style--default');
   $variables['attributes']['class'][] = $paragraph->getBehaviorSetting('react_paragraphs:wysiwyg_style', 'color_scheme', 'color--default');
+
+  $table_style = $paragraph->getBehaviorSetting('react_paragraphs:wysiwyg_style', 'table_style');
+  if ($table_style) {
+    $variables['attributes']['class'][] = $table_style;
+    // Wraps each table in a focusable scroll box (see js/table-scroll.js).
+    $variables['#attached']['library'][] = 'lbretransportation_subtheme/table-scroll';
+  }
+}
+
+/**
+ * Implements hook_preprocess_HOOK() for stanford_layout (section) paragraphs.
+ */
+function lbretransportation_subtheme_preprocess_paragraph__stanford_layout(array &$variables): void {
+  /** @var \Drupal\paragraphs\ParagraphInterface $paragraph */
+  $paragraph = $variables['paragraph'];
+  $content_width = $paragraph->getBehaviorSetting('react_paragraphs:layout_style', 'content_width');
+  if ($content_width) {
+    $variables['attributes']['class'][] = $content_width;
+  }
 }
 
 /**

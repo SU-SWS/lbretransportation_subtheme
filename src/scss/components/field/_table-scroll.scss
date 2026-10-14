@@ -1,0 +1,95 @@
+@charset "UTF-8";
+
+// Text area variant: "Table display → Scrolling table".
+// Class added by lbretransportation_subtheme_preprocess_paragraph__stanford_wysiwyg();
+// .lbre-table-scroll wrapper added by js/table-scroll.js.
+//
+// - Header row stays visible (position: sticky). Tablesaw 3 has no
+//   sticky-header option, so this is plain CSS.
+// - <td> text never wraps; wide tables scroll sideways inside the box.
+// - Tablesaw "stack" mode (set site-wide by the responsive_tables_filter
+//   text-format filter) is undone, so phones get the same scrolling table.
+
+$lbre-table-scroll-max-height: 70vh;
+$lbre-table-header-bg: $su-color-white;
+$lbre-table-header-rule: $su-color-black-20;
+
+.lbre-wysiwyg--table-scroll .su-wysiwyg-text {
+  // Scroll box. Sticky headers pin to the nearest scrolling ancestor, so the
+  // box scrolls in both directions and the header pins to the top of it.
+  .lbre-table-scroll {
+    @include modular-spacing('margin-bottom', 2);
+    max-height: $lbre-table-scroll-max-height;
+    overflow: auto;
+    overscroll-behavior-x: contain;
+
+    &:focus-visible {
+      outline: 2px solid $su-color-digital-blue;
+      outline-offset: 2px;
+    }
+
+    table {
+      margin-bottom: 0;
+    }
+  }
+
+  table {
+    min-width: 100%;
+    max-width: none; // Tablesaw sets max-width: 100%.
+    width: auto;
+  }
+
+  td,
+  td .tablesaw-cell-content {
+    white-space: nowrap;
+  }
+
+  thead th,
+  thead td {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    background-color: $lbre-table-header-bg;
+    // With border-collapse: collapse the cell's own border scrolls away, so
+    // draw the header's bottom rule as a shadow that travels with it.
+    box-shadow: inset 0 -2px 0 $lbre-table-header-rule;
+  }
+
+  // ---- Undo Tablesaw stack mode (it only kicks in below 40em / 640px). ----
+  // Selectors include `table.tablesaw-stack` to outrank Tablesaw's own
+  // (0,3,0) rules regardless of stylesheet order.
+  table.tablesaw-stack {
+    tr,
+    tbody tr {
+      display: table-row;
+      width: auto;
+    }
+
+    td,
+    th,
+    thead td,
+    thead th,
+    tbody td,
+    tbody th,
+    td:empty,
+    th:empty {
+      display: table-cell;
+      float: none;
+      clear: none;
+      width: auto;
+    }
+
+    // Inline "header: value" labels Tablesaw injects for the stacked view.
+    td .tablesaw-cell-label,
+    th .tablesaw-cell-label,
+    .tablesaw-stack-block .tablesaw-cell-label {
+      display: none;
+    }
+
+    .tablesaw-cell-content,
+    .tablesaw-stack-block .tablesaw-cell-content {
+      display: inline;
+      max-width: none;
+    }
+  }
+}

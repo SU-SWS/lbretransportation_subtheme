@@ -1,0 +1,38 @@
+@charset "UTF-8";
+
+// Section variant: "Content width → Full width".
+// Class added by lbretransportation_subtheme_preprocess_paragraph__stanford_layout().
+//
+// stanford_profile_styles (component/node/stanford_page.scss) caps every
+// paragraph in .su-page-components at 880px (lg) / 980px (xl+) at (0,2,0).
+// This lifts the cap inside the section while keeping the standard Decanter
+// screen margins, so content never touches the viewport edge. On sidebar pages
+// width: 100% still keeps paragraphs inside the main column.
+.su-page-components .lbre-section--full-width {
+  .paragraph--type--stanford-entity,
+  .paragraph--type--stanford-card,
+  .paragraph--type--stanford-wysiwyg,
+  .paragraph--type--stanford-media-caption,
+  .paragraph--type--stanford-cta-list,
+  .paragraph--type--stanford-stories,
+  .paragraph--type--stanford-lists,
+  .paragraph--type--stanford-gallery,
+  .ptype-stanford-card,
+  .ptype-stanford-wysiwyg,
+  .ptype-stanford-media-caption,
+  .ptype-stanford-cta-list,
+  .ptype-stanford-stories,
+  .ptype-stanford-image-cta,
+  .ptype-stanford-lists,
+  .ptype-stanford-entity,
+  .ptype-stanford-gallery {
+    @include grid-media('lg') {
+      max-width: calc(100vw - #{map-get($su-screen-margins, 'lg') * 2});
+    }
+
+    // xl and 2xl share the same 100px margin, so this covers both.
+    @include grid-media('xl') {
+      max-width: calc(100vw - #{map-get($su-screen-margins, 'xl') * 2});
+    }
+  }
+}

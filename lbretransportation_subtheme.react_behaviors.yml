@@ -55,6 +55,13 @@ wysiwyg_style:
         color--brick: Brick
         color--palo-verde: Palo Verde
       default_value: color--default
+    table_style:
+      type: select
+      title: Table display
+      description: 'Applies to tables in this text area. "Scrolling table" keeps the header row visible while scrolling, keeps each cell on one line, and lets wide tables scroll sideways inside a box — on phones too, instead of stacking rows. The table needs a header row. Not visible in the editor preview — save and view the page.'
+      empty_option: Default
+      options:
+        lbre-wysiwyg--table-scroll: 'Scrolling table (frozen header, no wrapping)'
 
 lists_style:
   id: lists_style
@@ -70,3 +77,19 @@ lists_style:
         cards-color--light: Light grey
         cards-color--dark: Dark grey
       default_value: cards-color--light
+
+# Section (Layout Paragraphs) variants.
+# @see lbretransportation_subtheme_preprocess_paragraph__stanford_layout().
+layout_style:
+  id: layout_style
+  label: Section Style
+  bundles:
+    - paragraphs_type|stanford_layout
+  config:
+    content_width:
+      type: select
+      title: Content width
+      description: 'Default keeps text, cards, lists and media in this section at the standard reading width (up to 980px). Full width lets them stretch across the whole page, keeping the normal side margins. The change is not visible in the editor preview — save and view the page to see it.'
+      empty_option: Default
+      options:
+        lbre-section--full-width: Full width
