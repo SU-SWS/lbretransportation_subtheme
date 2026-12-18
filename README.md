@@ -11,10 +11,13 @@ It incorporates redesign of the following components and paragraphs:
     Global alerts (Modified colors to the new color scheme)
     Banner paragraph (Additional variants: Banner with floating box, 50-50, In-page alert)
     Quick links (Additional variant of the Text area component)
+    Text area "Table display" option (Scrolling table — frozen header row, no wrapping in cells, horizontal scroll box; replaces Tablesaw stacking on phones)
     Lists component (Redesign of Card grid layout for News, two color variants - Dark grey, Light grey)
     Utility links in header
+    Section "Content width" option (Full width — paragraphs stretch past the 980px reading width, keeping side margins)
 
-All variants are added using Paragraph behaviours.
+All variants are added using Paragraph behaviours. Variants are not shown in the
+editor preview (Claro/Gin); save and view the page to see them.
 
 Sites
 ---
